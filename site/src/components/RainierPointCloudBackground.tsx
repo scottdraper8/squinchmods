@@ -189,7 +189,7 @@ export function RainierPointCloudBackground() {
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(37, 1, 0.1, 40);
-        const clock = new THREE.Clock();
+        const timer = new THREE.Timer();
         const useReducedPointCount = coarsePointer.matches || window.innerWidth < 768;
         geometry = buildGeometry(elevationData, useReducedPointCount ? 2 : 1, THREE);
         material = new THREE.ShaderMaterial({
@@ -243,7 +243,8 @@ export function RainierPointCloudBackground() {
               pointerCurrent.x * (TERRAIN_WIDTH / 2),
               -pointerCurrent.y * (TERRAIN_DEPTH / 2),
             );
-            material.uniforms.uTime.value = clock.getElapsedTime();
+            timer.update();
+            material.uniforms.uTime.value = timer.getElapsed();
           }
 
           camera.lookAt(lookAtTarget);
