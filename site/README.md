@@ -59,8 +59,11 @@ site/src/
 
 - **UI and routes:** React with TanStack Start and TanStack Router.
 - **Build:** Vite prerenders game and mod routes as static HTML in `dist/client`.
-- **Language and styles:** strict TypeScript and SCSS. The root route imports `styles/main.scss`;
-  keep that pipeline wired even while the stylesheet is empty.
+- **Language and styles:** strict TypeScript and SCSS. The root route imports `styles/main.scss`,
+  which exposes the theme selectors, applies the global reset, and sizes the point-cloud backdrop.
+- **Terrain backdrop:** a lazily loaded Three.js shader renders a fixed, interactive Mount Rainier
+  point cloud from the quantized USGS elevation raster in `public/terrain`. Theme changes recolor
+  the existing GPU geometry through semantic color uniforms.
 - **Runtime:** `worker.ts` maps hostnames and public paths to prerendered pages. Unknown hosts or
   mod slugs return 404. Game-host paths without a trailing slash redirect to the canonical URL.
 - **Hosting:** Cloudflare Workers Static Assets serves the generated pages and files. The `ASSETS`

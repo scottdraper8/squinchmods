@@ -1,5 +1,6 @@
 import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
+import { RainierPointCloudBackground } from "#/components/RainierPointCloudBackground";
 import appCss from "../styles/main.scss?url";
 
 export const Route = createRootRoute({
@@ -33,6 +34,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <RainierPointCloudBackground />
         {children}
 
         <Scripts />
